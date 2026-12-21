@@ -12,14 +12,21 @@ A small English demo of a real-time copilot for a billing support agent. A custo
 ```bash
 git clone https://github.com/or207ru/ScopePilot.git
 cd ScopePilot
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
+python3.11 -m venv .venv          # or any newer version; Windows: py -3.11 -m venv .venv
+source .venv/bin/activate         # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env             # optional, see Modes
-uvicorn app.main:app --port 8000
+cp .env.example .env              # optional, first setup only: overwrites an existing .env (see Modes)
+python -m uvicorn app.main:app --port 8000
 ```
 
 Open http://localhost:8000 and click **Start call**. The call takes about one minute. When it ends, the note draft appears on the right; edit it and click **Save**. Saved notes go to `notes/<call_id>.json`. **Restart** starts a fresh call.
+
+## Screen layout
+
+- **Left side: demo only.** Shows what the system is doing behind the scenes: **Call playback** (start/restart controls and the live transcript, standing in for a real phone call) and **Activity** (current mode and a log of the backend's steps).
+- **Right side: the actual feature.** The **Agent workspace** is what the support agent would use: detected intent, customer details, procedure checklist, customer claims next to company records, the analysis, and the editable call note.
+
+On windows 900px wide or narrower, the panels stack vertically, with the Agent workspace at the bottom.
 
 ## Modes
 
