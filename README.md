@@ -44,13 +44,9 @@ Both modes go through the same backend logic, business APIs and event stream. Th
 
 ### How to tell whether the model was really called
 
-**In the terminal (definitive).** Start the server with SDK logging on:
+The same run command works for both modes: the app uses Live if it finds a key and Mock if it does not.
 
-```bash
-ANTHROPIC_LOG=info python -m uvicorn app.main:app --port 8000
-```
-
-Each real call that gets a response prints a line like this. `200 OK` means the model answered; in Mock mode the line never appears.
+**In the terminal (definitive).** Each real call that gets a response prints a line like this. `200 OK` means the model answered; in Mock mode the line never appears.
 
 ```
 HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
