@@ -21,9 +21,14 @@ python -m uvicorn app.main:app --port 8000
 
 Open http://localhost:8000 and click **Start call**. The call takes about one minute. When it ends, the note draft appears on the right; edit it and click **Save**. Saved notes go to `notes/<call_id>.json`. **Restart** starts a fresh call.
 
+To look at the individual stages while the demo runs:
+
+- **Pause** freezes the call so you can inspect what is on screen; **Resume** continues from the same point. A step already in progress may still finish and update the screen.
+- **Stop** ends the demo early and leaves the current state on screen. A stopped call cannot be resumed and gets no note draft; **Start call** begins a new one.
+
 ## Screen layout
 
-- **Left side: demo only.** Shows what the system is doing behind the scenes: **Call playback** (start/restart controls and the live transcript, standing in for a real phone call) and **Activity** (current mode and a log of the backend's steps).
+- **Left side: demo only.** Shows what the system is doing behind the scenes: **Call playback** (start, restart, pause and stop controls, and the live transcript, standing in for a real phone call) and **Activity** (current mode and a log of the backend's steps).
 - **Right side: the actual feature.** The **Agent workspace** is what the support agent would use: detected intent, customer details, procedure checklist, customer claims next to company records, the analysis, and the editable call note.
 
 On windows 900px wide or narrower, the panels stack vertically, with the Agent workspace at the bottom.
