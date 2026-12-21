@@ -118,6 +118,8 @@ function playClip(url, gen) {
       finish(true); // still reveal the turn so the call can continue
     });
     a.play().catch((e) => {
+      // Pause/Stop interrupted the start of the clip: not a failure. Resume plays it again.
+      if (e.name === "AbortError") return;
       addLocalLog("error", `Audio playback blocked: ${e.message}`);
       finish(true);
     });
