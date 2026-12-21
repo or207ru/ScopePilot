@@ -40,6 +40,11 @@ def _now() -> str:
     return datetime.now().strftime("%H:%M:%S")
 
 
+def _month_year(month: str) -> str:
+    import datetime as _dt
+    return _dt.date(int(month[:4]), int(month[5:7]), 1).strftime("%B %Y")
+
+
 def _prev_month(month: str) -> str:
     y, m = int(month[:4]), int(month[5:])
     y, m = (y - 1, 12) if m == 1 else (y, m - 1)
@@ -271,9 +276,9 @@ class Call:
             "month": month, "current_total": cur["total"], "previous_month": pm,
             "previous_total": prev["total"], "difference": diff, "explanation": explanation,
             "sources": [
-                f"GET /api/customers/{self.customer_id}/invoices/{month}",
-                f"GET /api/customers/{self.customer_id}/invoices/{pm}",
-                f"GET /api/customers/{self.customer_id}/subscriptions",
+                f"Invoice, {_month_year(month)} (itemized)",
+                f"Invoice, {_month_year(pm)} (itemized)",
+                "Subscriptions and promotions record",
             ],
         }
         self.log("api", f"Analysis: {month} vs {pm} difference {_money(diff)} — {explanation}")

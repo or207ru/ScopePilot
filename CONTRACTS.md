@@ -92,7 +92,7 @@ def get_adapter() -> BaseAdapter   # live if ANTHROPIC_API_KEY set, else mock
      "month":"2026-11","current_total":149,"previous_month":"2026-10","previous_total":120,
      "difference":29,
      "explanation":"Internet Security promotional credit (-₪29) ended 2026-10-31; November has no credit line.",
-     "sources":["GET /api/customers/100245/invoices/2026-11","GET /api/customers/100245/subscriptions"]
+     "sources":["Invoice, November 2026 (itemized)","Invoice, October 2026 (itemized)","Subscriptions and promotions record"]
   },
   "draft": null,
   "saved": null,

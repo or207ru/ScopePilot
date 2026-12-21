@@ -457,7 +457,7 @@ function renderAnalysis(a) {
     el("p", { text: a.explanation || "" }),
     a.sources && a.sources.length
       ? el("div", { class: "sources" }, el("span", { class: "muted", text: "Sources:" }),
-          el("ul", null, ...a.sources.map((src) => el("li", null, el("code", { text: src })))))
+          el("ul", null, ...a.sources.map((src) => el("li", { text: src }))))
       : null
   );
 }
