@@ -63,6 +63,8 @@ button {
 button:hover:not(:disabled) { background: #eef2f7; }
 button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 button.primary:hover:not(:disabled) { background: #174c99; }
+button.danger { background: #c62828; border-color: #c62828; color: #fff; font-weight: 600; }
+button.danger:hover:not(:disabled) { background: #a51f1f; }
 button:disabled { opacity: .5; cursor: not-allowed; }
 button.small { padding: 1px 8px; font-size: .8rem; }
 :focus-visible { outline: 3px solid #f0a500; outline-offset: 2px; }

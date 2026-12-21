@@ -79,7 +79,24 @@ const state = {
   noteDirty: false,
   draftLoaded: false,
   lastSnapshot: null,
+  paused: false,
+  pausedAt: 0,
+  pausedTotal: 0,    // ms spent paused, excluded from elapsed time
 };
+
+// Sleep that does not advance while the demo is paused.
+async function pausableSleep(ms, gen) {
+  let left = ms;
+  while (left > 0) {
+    if (gen !== state.gen) return;
+    await sleep(100);
+    if (!state.paused) left -= 100;
+  }
+}
+
+async function waitWhilePaused(gen) {
+  while (state.paused && gen === state.gen) await sleep(100);
+}
 
 // ---------- playback (owner B) ----------
 function playClip(url, gen) {
@@ -140,6 +157,8 @@ function appendTranscript(turn, elapsedMs, agentName) {
 
 async function runCall() {
   const gen = ++state.gen;
+  setPaused(false);
+  state.pausedTotal = 0;
   resetUI();
   setStatus("Starting…");
   let data;
@@ -166,12 +185,13 @@ async function runCall() {
   for (const turn of conv.turns) {
     if (gen !== state.gen) return;
     if (prevSpeaker !== null && turn.speaker !== prevSpeaker && gapMs > 0) {
-      await sleep(gapMs);
+      await pausableSleep(gapMs, gen);
       if (gen !== state.gen) return;
     }
+    await waitWhilePaused(gen);
     const played = await playClip(turn.audio_url, gen);
     if (!played || gen !== state.gen) return;
-    appendTranscript(turn, performance.now() - startedAt, conv.agent);
+    appendTranscript(turn, performance.now() - startedAt - state.pausedTotal, conv.agent);
     // Fire-and-forget: never block playback on model results.
     postJSON(`/api/calls/${data.call_id}/turns`, { turn_id: turn.turn_id }).catch((e) =>
       addLocalLog("error", `Turn ${turn.turn_id} not sent: ${e.message}`)
@@ -491,12 +511,47 @@ function renderLog(serverLog) {
 $("btn-start").addEventListener("click", () => {
   $("btn-start").disabled = true;
   $("btn-restart").disabled = false;
+  $("btn-stop").disabled = false;
+  $("btn-pause").disabled = false;
   runCall();
 });
 
 $("btn-restart").addEventListener("click", () => {
   stopPlayback();
+  $("btn-stop").disabled = false;
+  $("btn-pause").disabled = false;
   runCall();
+});
+
+function setPaused(p) {
+  if (p === state.paused) return;
+  state.paused = p;
+  if (p) {
+    state.pausedAt = performance.now();
+    if (state.audio) state.audio.pause();
+  } else {
+    state.pausedTotal += performance.now() - state.pausedAt;
+    if (state.audio && !state.audio.ended) state.audio.play().catch(() => {});
+  }
+  const btn = $("btn-pause");
+  btn.textContent = p ? "▶ Resume" : "❚❚ Pause";
+  btn.setAttribute("aria-pressed", String(p));
+}
+
+$("btn-pause").addEventListener("click", () => {
+  setPaused(!state.paused);
+  setStatus(state.paused ? "Paused" : "Playing");
+});
+
+$("btn-stop").addEventListener("click", () => {
+  setPaused(false);
+  $("btn-pause").disabled = true;
+  state.gen++;            // cancels pending playback and stream handlers
+  stopPlayback();
+  $("btn-stop").disabled = true;
+  $("btn-start").disabled = false;
+  setStatus("Stopped");
+  addLocalLog("error", "Demo stopped by agent");
 });
 
 $("note").addEventListener("input", () => {
