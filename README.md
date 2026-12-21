@@ -42,6 +42,31 @@ On windows 900px wide or narrower, the panels stack vertically, with the Agent w
 
 Both modes go through the same backend logic, business APIs and event stream. The current mode is shown in the Activity panel. A Live error is shown in red; there is no silent fallback to Mock.
 
+### How to tell whether the model was really called
+
+**In the terminal (definitive).** Start the server with SDK logging on:
+
+```bash
+ANTHROPIC_LOG=info python -m uvicorn app.main:app --port 8000
+```
+
+Each real call that gets a response prints a line like this. `200 OK` means the model answered; in Mock mode the line never appears.
+
+```
+HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+```
+
+**On screen.** All three together mean the model answered: the badge in the Activity panel says **Live**, there is no red error, and results appear in the Agent workspace (for example, the intent is detected). The **Live** badge alone is not enough: it only means a key was found, not that the key works.
+
+| API key | What you see |
+|---|---|
+| Missing or empty | **Mock** badge, no model call, no error |
+| Invalid | **Live** badge and a red `HTTP 401` error |
+| Valid, but no credit | **Live** badge and a red error, usually `HTTP 400` |
+| Valid, with credit | **Live** badge, no error, `200 OK` in the terminal |
+
+Restart the server after changing `.env`.
+
 ## Project layout
 
 ```
