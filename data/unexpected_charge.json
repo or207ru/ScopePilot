@@ -1,0 +1,11 @@
+{
+  "intent": "unexpected_charge",
+  "checklist": [
+    "Identify the disputed month and charge",
+    "Collect the usual amount",
+    "Compare recent invoices",
+    "Check subscription and promotion dates",
+    "Explain the difference or flag an unresolved issue"
+  ],
+  "document": "unexpected_charge_procedure.md"
+}

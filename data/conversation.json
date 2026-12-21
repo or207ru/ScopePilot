@@ -1,0 +1,99 @@
+{
+  "call_date": "2026-12-05",
+  "customer_id": "100245",
+  "agent": "Sarah",
+  "scope": [
+    "unexpected_charge"
+  ],
+  "gap_between_speakers_seconds": 2,
+  "turns": [
+    {
+      "turn_id": 1,
+      "speaker": "agent",
+      "text": "Hello, this is Sarah from customer support. How can I help you today?",
+      "audio": "audio/01.wav",
+      "start_seconds": 0,
+      "duration_seconds": 4.606
+    },
+    {
+      "turn_id": 2,
+      "speaker": "customer",
+      "text": "Hi, I noticed that my monthly bill is higher than usual.",
+      "audio": "audio/02.wav",
+      "start_seconds": 6.606,
+      "duration_seconds": 4.174
+    },
+    {
+      "turn_id": 3,
+      "speaker": "agent",
+      "text": "Of course. Which month are you calling about?",
+      "audio": "audio/03.wav",
+      "start_seconds": 12.78,
+      "duration_seconds": 2.726
+    },
+    {
+      "turn_id": 4,
+      "speaker": "customer",
+      "text": "November. I was charged one hundred and forty nine shekels. I normally pay one hundred and twenty.",
+      "audio": "audio/04.wav",
+      "start_seconds": 17.506,
+      "duration_seconds": 6.959
+    },
+    {
+      "turn_id": 5,
+      "speaker": "agent",
+      "text": "Let me check your account and recent charges.",
+      "audio": "audio/05.wav",
+      "start_seconds": 26.465,
+      "duration_seconds": 2.494
+    },
+    {
+      "turn_id": 6,
+      "speaker": "customer",
+      "text": "Sure, thank you.",
+      "audio": "audio/06.wav",
+      "start_seconds": 30.959,
+      "duration_seconds": 1.417
+    },
+    {
+      "turn_id": 7,
+      "speaker": "agent",
+      "text": "Your free trial for Internet Security ended on October thirty first.",
+      "audio": "audio/07.wav",
+      "start_seconds": 34.376,
+      "duration_seconds": 4.093
+    },
+    {
+      "turn_id": 8,
+      "speaker": "agent",
+      "text": "The extra twenty nine shekels are the monthly fee for that service.",
+      "audio": "audio/08.wav",
+      "start_seconds": 38.469,
+      "duration_seconds": 3.696
+    },
+    {
+      "turn_id": 9,
+      "speaker": "customer",
+      "text": "Oh, I see. I forgot the promotion was ending.",
+      "audio": "audio/09.wav",
+      "start_seconds": 44.165,
+      "duration_seconds": 3.396
+    },
+    {
+      "turn_id": 10,
+      "speaker": "agent",
+      "text": "Is there anything else I can help you with?",
+      "audio": "audio/10.wav",
+      "start_seconds": 49.561,
+      "duration_seconds": 2.32
+    },
+    {
+      "turn_id": 11,
+      "speaker": "customer",
+      "text": "No, that is all. Thank you.",
+      "audio": "audio/11.wav",
+      "start_seconds": 53.881,
+      "duration_seconds": 2.152
+    }
+  ]
+}

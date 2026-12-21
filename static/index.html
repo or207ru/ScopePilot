@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ScopePilot – Agent Assist</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="grid">
+    <section class="panel playback" aria-labelledby="pb-title">
+      <header class="panel-head">
+        <h2 id="pb-title">Call playback</h2>
+        <div class="controls">
+          <span id="call-status" class="muted" aria-live="polite">Idle</span>
+          <button id="btn-start" type="button" class="primary">Start call</button>
+          <button id="btn-restart" type="button" disabled>Restart</button>
+        </div>
+      </header>
+      <ol id="transcript" class="transcript scroll" aria-live="polite" aria-label="Transcript"></ol>
+    </section>
+
+    <section class="panel activity" aria-labelledby="act-title">
+      <header class="panel-head">
+        <h2 id="act-title">Activity</h2>
+        <span id="mode-badge" class="badge mode-none">Mode: –</span>
+      </header>
+      <div id="error-banner" class="error-banner" role="alert" hidden></div>
+      <ul id="log" class="log scroll" aria-label="Activity log"></ul>
+    </section>
+
+    <section class="panel workspace scroll" aria-labelledby="ws-title">
+      <header class="panel-head">
+        <h2 id="ws-title">Agent workspace</h2>
+        <span id="intent" class="badge intent-unknown">Intent: unknown</span>
+      </header>
+
+      <div class="card" id="customer-card">
+        <h3>Customer</h3>
+        <div id="customer-body" class="muted">Waiting for customer record…</div>
+      </div>
+
+      <div class="card">
+        <h3>Procedure checklist</h3>
+        <ul id="checklist" class="checklist"><li class="muted">Not loaded yet</li></ul>
+        <p id="next-missing" class="next"></p>
+        <p id="procedure-link"></p>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>Customer says</h3>
+          <div id="claims" class="muted">No claims yet</div>
+        </div>
+        <div class="card">
+          <h3>Company records</h3>
+          <div id="records" class="muted">No records fetched yet</div>
+        </div>
+      </div>
+
+      <div class="card analysis" id="analysis-card" hidden>
+        <div class="card-head">
+          <h3>Analysis</h3>
+          <button type="button" class="small" id="copy-analysis">Copy</button>
+        </div>
+        <div id="analysis"></div>
+      </div>
+
+      <div class="card">
+        <h3><label for="note">Call note</label></h3>
+        <textarea id="note" rows="7" disabled placeholder="Draft appears when the call ends"></textarea>
+        <div class="note-actions">
+          <button id="btn-save" type="button" class="primary" disabled>Save</button>
+          <span id="save-status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

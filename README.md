@@ -1,0 +1,52 @@
+# ScopePilot
+
+A small English demo of a real-time copilot for a billing support agent. A customer (Daniel Cohen, account 100245) calls about an unexpected ₪149 November bill. While the scripted call plays, the backend detects the intent, pulls company records and the approved procedure through its own read-only APIs, asks for the itemized invoice, explains the ₪29 difference from the records, and drafts a CRM note that the agent edits and saves.
+
+## Requirements
+
+- Python 3.11+
+- A modern browser (Chrome, Edge, Safari, Firefox)
+
+## Run
+
+```bash
+git clone https://github.com/or207ru/ScopePilot.git
+cd ScopePilot
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env             # optional, see Modes
+uvicorn app.main:app --port 8000
+```
+
+Open http://localhost:8000 and click **Start call**. The call takes about one minute. When it ends, the note draft appears on the right; edit it and click **Save**. Saved notes go to `notes/<call_id>.json`. **Restart** starts a fresh call.
+
+## Modes
+
+| Mode | When | What the model step does |
+|---|---|---|
+| Mock | `ANTHROPIC_API_KEY` empty or missing | Replays `data/llm_responses.json` one turn at a time |
+| Live | `ANTHROPIC_API_KEY` set in `.env` | Sends each completed turn (plus recent context) to Claude (`ANTHROPIC_MODEL`, default `claude-sonnet-5-5`) |
+
+Both modes go through the same backend logic, business APIs and event stream. The current mode is shown in the Activity panel. A Live error is shown in red; there is no silent fallback to Mock.
+
+## Project layout
+
+```
+app/main.py           FastAPI app, static files
+app/calls.py          Call state, ordered turn processing, SSE snapshots, note storage
+app/business.py       Read-only business API (customer, subscriptions, invoices, procedure)
+app/model_adapter.py  Mock and Live (Anthropic) adapters
+static/               Browser UI (playback, activity, agent workspace)
+data/                 Supplied fictional records and audio
+CONTRACTS.md          Shared API, SSE and snapshot contracts
+REPORT.md             Short project report
+```
+
+## Useful API calls
+
+```bash
+curl localhost:8000/api/customers/100245/invoices
+curl localhost:8000/api/customers/100245/invoices/2026-11
+curl localhost:8000/api/procedures/unexpected_charge
+```

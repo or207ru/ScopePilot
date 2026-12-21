@@ -1,0 +1,58 @@
+{
+  "customer_id": "100245",
+  "currency": "ILS",
+  "invoices": [
+    {
+      "month": "2026-09",
+      "total": 120,
+      "items": [
+        {
+          "service": "internet",
+          "amount": 120
+        },
+        {
+          "service": "security",
+          "amount": 29
+        },
+        {
+          "service": "security",
+          "description": "Promotional credit",
+          "amount": -29
+        }
+      ]
+    },
+    {
+      "month": "2026-10",
+      "total": 120,
+      "items": [
+        {
+          "service": "internet",
+          "amount": 120
+        },
+        {
+          "service": "security",
+          "amount": 29
+        },
+        {
+          "service": "security",
+          "description": "Promotional credit",
+          "amount": -29
+        }
+      ]
+    },
+    {
+      "month": "2026-11",
+      "total": 149,
+      "items": [
+        {
+          "service": "internet",
+          "amount": 120
+        },
+        {
+          "service": "security",
+          "amount": 29
+        }
+      ]
+    }
+  ]
+}

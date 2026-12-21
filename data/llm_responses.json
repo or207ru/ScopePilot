@@ -1,0 +1,82 @@
+{
+  "turns": [
+    {
+      "turn_id": 1,
+      "intent": "unknown",
+      "customer_updates": {},
+      "tool_request": null
+    },
+    {
+      "turn_id": 2,
+      "intent": "unexpected_charge",
+      "customer_updates": {},
+      "tool_request": null
+    },
+    {
+      "turn_id": 3,
+      "intent": "unexpected_charge",
+      "customer_updates": {},
+      "tool_request": null
+    },
+    {
+      "turn_id": 4,
+      "intent": "unexpected_charge",
+      "customer_updates": {
+        "month": "2026-11",
+        "charged": 149,
+        "usual": 120
+      },
+      "tool_request": {
+        "name": "get_invoice_details",
+        "arguments": {
+          "month": "2026-11"
+        }
+      }
+    },
+    {
+      "turn_id": 5,
+      "intent": "unexpected_charge",
+      "customer_updates": {},
+      "tool_request": null
+    },
+    {
+      "turn_id": 6,
+      "intent": "unexpected_charge",
+      "customer_updates": {},
+      "tool_request": null
+    },
+    {
+      "turn_id": 7,
+      "intent": "unexpected_charge",
+      "customer_updates": {},
+      "tool_request": null
+    },
+    {
+      "turn_id": 8,
+      "intent": "unexpected_charge",
+      "customer_updates": {},
+      "tool_request": null
+    },
+    {
+      "turn_id": 9,
+      "intent": "unexpected_charge",
+      "customer_updates": {
+        "acknowledged_explanation": true
+      },
+      "tool_request": null
+    },
+    {
+      "turn_id": 10,
+      "intent": "unexpected_charge",
+      "customer_updates": {},
+      "tool_request": null
+    },
+    {
+      "turn_id": 11,
+      "intent": "unexpected_charge",
+      "customer_updates": {},
+      "tool_request": null
+    }
+  ],
+  "summary": "Daniel Cohen asked why his November bill was ₪149 instead of the usual ₪120. Sarah explained that the Internet Security promotion ended on October 31, adding ₪29 to the monthly bill. Daniel acknowledged the explanation and had no further questions."
+}
