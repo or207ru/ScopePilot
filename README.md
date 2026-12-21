@@ -12,11 +12,11 @@ A small English demo of a real-time copilot for a billing support agent. A custo
 ```bash
 git clone https://github.com/or207ru/ScopePilot.git
 cd ScopePilot
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
+python3.11 -m venv .venv          # or any newer version; Windows: py -3.11 -m venv .venv
+source .venv/bin/activate         # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env             # optional, see Modes
-uvicorn app.main:app --port 8000
+cp .env.example .env              # optional, first setup only: overwrites an existing .env (see Modes)
+python -m uvicorn app.main:app --port 8000
 ```
 
 Open http://localhost:8000 and click **Start call**. The call takes about one minute. When it ends, the note draft appears on the right; edit it and click **Save**. Saved notes go to `notes/<call_id>.json`. **Restart** starts a fresh call.
