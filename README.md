@@ -21,6 +21,13 @@ uvicorn app.main:app --port 8000
 
 Open http://localhost:8000 and click **Start call**. The call takes about one minute. When it ends, the note draft appears on the right; edit it and click **Save**. Saved notes go to `notes/<call_id>.json`. **Restart** starts a fresh call.
 
+## Screen layout
+
+- **Left side: demo only.** Shows what the system is doing behind the scenes: **Call playback** (start/restart controls and the live transcript, standing in for a real phone call) and **Activity** (current mode and a log of the backend's steps).
+- **Right side: the actual feature.** The **Agent workspace** is what the support agent would use: detected intent, customer details, procedure checklist, customer claims next to company records, the analysis, and the editable call note.
+
+On windows 900px wide or narrower, the panels stack vertically, with the Agent workspace at the bottom.
+
 ## Modes
 
 | Mode | When | What the model step does |
