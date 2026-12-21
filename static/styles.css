@@ -102,6 +102,7 @@ button.small { padding: 1px 8px; font-size: .8rem; }
   align-self: start;
 }
 .kind-mode { background: #e6e1f7; color: #46308f; }
+.kind-model { background: #fbe3d6; color: #8a3510; }
 .kind-intent { background: #dcecff; color: #154a8f; }
 .kind-facts { background: #fff1d6; color: var(--warn); }
 .kind-api { background: #e0f2f1; color: #0d5c55; }

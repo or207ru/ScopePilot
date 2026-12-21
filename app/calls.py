@@ -95,6 +95,13 @@ class Call:
     def log(self, kind: str, message: str) -> None:
         self.state["log"].append({"ts": _now(), "kind": kind, "message": message})
 
+    def log_model(self, what: str) -> None:
+        call = self.adapter.last_call
+        if call:
+            self.log("model", f"{call['model']} answered: {what} ({call['seconds']:.1f}s, {call['tokens']} tokens)")
+        else:
+            self.log("model", f"Scripted answer: {what} (no API call)")
+
     def snapshot(self) -> dict:
         return json.loads(json.dumps(self.state))
 
@@ -144,6 +151,7 @@ class Call:
             allowed_intents=self.scope, call_date=self.conversation["call_date"],
             recent_turns=self.processed[-6:], new_turn=new_turn, known_facts=known,
         )
+        self.log_model(f"turn {turn_id}")
         self.processed.append(new_turn)
         self.state["processed_turns"] = len(self.processed)
 
@@ -328,6 +336,7 @@ class Call:
             self.log("error", f"Model error while drafting: {e}")
             self.push()
             return
+        self.log_model("note draft")
         self.state["draft"] = draft
         self.state["status"] = "ready"
         self.log("draft", "Draft note ready for review")

@@ -9,6 +9,7 @@ import copy
 import json
 import os
 import re
+import time
 from pathlib import Path
 from typing import Optional, TypedDict
 
@@ -33,6 +34,7 @@ class ModelError(Exception):
 class BaseAdapter:
     mode: str = "base"
     model_label: str = ""
+    last_call: Optional[dict] = None  # model, seconds and tokens of the last real API response
 
     async def interpret(self, *, allowed_intents: list[str], call_date: str,
                         recent_turns: list[dict], new_turn: dict,
@@ -141,6 +143,8 @@ class LiveAdapter(BaseAdapter):
         )
 
     async def _call(self, **kwargs):
+        self.last_call = None
+        started = time.monotonic()
         try:
             resp = await self._client.messages.create(model=self.model, **kwargs)
         except self._anthropic.APIStatusError as e:
@@ -149,6 +153,11 @@ class LiveAdapter(BaseAdapter):
             raise ModelError("Model API connection error") from None
         except self._anthropic.APIError:
             raise ModelError("Model API error") from None
+        self.last_call = {
+            "model": resp.model,
+            "seconds": time.monotonic() - started,
+            "tokens": resp.usage.input_tokens + resp.usage.output_tokens,
+        }
         if resp.stop_reason == "refusal":
             raise ModelError("Model declined the request")
         if resp.stop_reason == "max_tokens":

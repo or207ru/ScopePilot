@@ -46,20 +46,27 @@ Both modes go through the same backend logic, business APIs and event stream. Th
 
 The same run command works for both modes: the app uses Live if it finds a key and Mock if it does not.
 
-**In the terminal (definitive).** Each real call that gets a response prints a line like this. `200 OK` means the model answered; in Mock mode the line never appears.
+**In the Activity panel.** Every answer adds a `MODEL` line. In Live mode, the model name, time and token count come from the API response itself:
+
+| Mode | Example line |
+|---|---|
+| Live | `claude-sonnet-5-5 answered: turn 3 (1.2s, 850 tokens)` |
+| Mock | `Scripted answer: turn 3 (no API call)` |
+
+The **Live** badge alone is not enough: it only means a key was found, not that the key works.
+
+**In the terminal.** Each real call that gets a response prints a line like this. `200 OK` means the model answered; in Mock mode the line never appears.
 
 ```
 HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
 ```
-
-**On screen.** All three together mean the model answered: the badge in the Activity panel says **Live**, there is no red error, and results appear in the Agent workspace (for example, the intent is detected). The **Live** badge alone is not enough: it only means a key was found, not that the key works.
 
 | API key | What you see |
 |---|---|
 | Missing or empty | **Mock** badge, no model call, no error |
 | Invalid | **Live** badge and a red `HTTP 401` error |
 | Valid, but no credit | **Live** badge and a red error, usually `HTTP 400` |
-| Valid, with credit | **Live** badge, no error, `200 OK` in the terminal |
+| Valid, with credit | **Live** badge, `MODEL` lines with a token count, `200 OK` in the terminal |
 
 Restart the server after changing `.env`.
 

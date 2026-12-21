@@ -97,7 +97,7 @@ def get_adapter() -> BaseAdapter   # live if ANTHROPIC_API_KEY set, else mock
   "draft": null,
   "saved": null,
   "error": null,
-  "log": [{"ts":"12:00:01","kind":"mode|intent|facts|api|tool|draft|save|error","message":"…"}]
+  "log": [{"ts":"12:00:01","kind":"mode|model|intent|facts|api|tool|draft|save|error","message":"…"}]
 }
 ```
 
